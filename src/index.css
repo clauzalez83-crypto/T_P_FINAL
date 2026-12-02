@@ -9,15 +9,15 @@
     Arial, sans-serif;
 
   /* Colores generales */
-  --wa-bg: #f0f2f5;
-  --wa-surface: #ffffff;
-  --wa-header: #f0f2f5;
-  --wa-text: #111b21;
-  --wa-text-muted: #667781;
+  --wa-bg: #292b29;
+  --wa-surface: #0d0e0d;
+  --wa-header: #0d0d0c;
+  --wa-text: #e5eaee;
+  --wa-text-muted: #eff0f1;
   --wa-border: #e9edef;
-  --wa-hover: #f5f6f6;
-  --wa-active: #f0f2f5;
-  --wa-accent: #00a884;
+  --wa-hover: #2d3434;
+  --wa-active: #4c4e51;
+  --wa-accent: hwb(126 13% 25%);
   --wa-accent-strong: #008069;
 
   /* Medidas */
