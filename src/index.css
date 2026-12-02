@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Variables y estilos globales
+   Paleta inspirada en WhatsApp Web (tema claro)
+   ========================================================================== */
+
+:root {
+  /* Tipografía */
+  --font-base: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+
+  /* Colores generales */
+  --wa-bg: #f0f2f5;
+  --wa-surface: #ffffff;
+  --wa-header: #f0f2f5;
+  --wa-text: #111b21;
+  --wa-text-muted: #667781;
+  --wa-border: #e9edef;
+  --wa-hover: #f5f6f6;
+  --wa-active: #f0f2f5;
+  --wa-accent: #00a884;
+  --wa-accent-strong: #008069;
+
+  /* Medidas */
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+}
+
+/* Reset mínimo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 16px;
+  line-height: 1.4;
+  background-color: var(--wa-bg);
+  color: var(--wa-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}

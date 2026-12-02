@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Sidebar - estilos inspirados en WhatsApp Web
+   Todo scopeado bajo .sidebar para no afectar otros componentes.
+   Requiere las variables definidas en src/index.css
+   ========================================================================== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: clamp(300px, 30%, 420px);
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--wa-surface);
+  border-right: 1px solid var(--wa-border);
+  overflow: hidden;
+  font-family: var(--font-base);
+  color: var(--wa-text);
+}
+
+/* --------------------------------------------------------------------------
+   Barra superior con el título de la app
+   -------------------------------------------------------------------------- */
+.sidebar > h1 {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 60px;
+  margin: 0;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--wa-text);
+  background-color: var(--wa-header);
+  border-bottom: 1px solid var(--wa-border);
+}
+
+/* --------------------------------------------------------------------------
+   Contenedor de la lista de contactos (scroll interno)
+   -------------------------------------------------------------------------- */
+.sidebar > div {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 27, 33, 0.2) transparent;
+}
+
+.sidebar > div::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar > div::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar > div::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 27, 33, 0.2);
+  border-radius: var(--radius-pill);
+}
+
+.sidebar > div::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(17, 27, 33, 0.35);
+}
+
+/* Estado vacío: "No hay contactos agregados" */
+.sidebar > div > span {
+  display: block;
+  padding: 24px 16px;
+  font-size: 14px;
+  color: var(--wa-text-muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Fila de contacto
+   El HTML es: h2 (nombre) -> p (último mensaje) -> div (última conexión).
+   Con grid-template-areas reubicamos la hora arriba a la derecha.
+   -------------------------------------------------------------------------- */
+.sidebar a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nombre hora"
+    "mensaje hora";
+  align-content: center;
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 2px;
+  min-height: 72px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--wa-border);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar a:hover {
+  background-color: var(--wa-hover);
+}
+
+.sidebar a:active {
+  background-color: var(--wa-active);
+}
+
+.sidebar a:focus-visible {
+  background-color: var(--wa-hover);
+  box-shadow: inset 0 0 0 2px var(--wa-accent);
+}
+
+/* Nombre del contacto */
+.sidebar a h2 {
+  grid-area: nombre;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--wa-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Último mensaje (vista previa) */
+.sidebar a p {
+  grid-area: mensaje;
+  margin: 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--wa-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Última conexión / hora */
+.sidebar a > div {
+  grid-area: hora;
+  align-self: start;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--wa-text-muted);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive: en mobile ocupa todo el ancho
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    border-right: none;
+  }
+}
