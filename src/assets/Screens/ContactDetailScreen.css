@@ -92,7 +92,7 @@
 
 .mensaje--propio {
   align-self: flex-end;
-  background-color: var(--wa-accent);
+  background-color: rgb(101, 2, 56);
   border-bottom-right-radius: 2px;
 }
 
@@ -153,7 +153,7 @@
   padding: 10px 20px;
   border: none;
   border-radius: var(--radius-pill);
-  background-color: var(--wa-accent);
+  background-color: rgb(101, 2, 56);
   color: var(--wa-text);
   font: inherit;
   font-weight: 600;
