@@ -1,5 +1,5 @@
 //este contexto provee un contacto en particular
-//este cpntexto funciona  anivel de router/*
+//este contexto funciona a nivel de router/*
 
 import { createContext, useContext } from "react";
 import { Outlet,useParams } from "react-router";

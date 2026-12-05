@@ -40,7 +40,7 @@ const initialContactState=  [
             {
                 nombre: 'Pepe',
                 id: 1,
-                ultima_conexion: 'Hoy 17:30',
+                ultima_conexion: 'Hoy 17:31',
                 estado: 'Baila y se feliz que la vida es una.',
                 mensajes: [
                     {
@@ -83,10 +83,51 @@ const initialContactState=  [
                     },
                     {
                         autor: 'YO',
-                        contenido: "buenos dale, te espero a las 20hs?",
+                        contenido: "venis a las 20hs?",
                         estado: "RECIBIDO",
                         fecha: "Hoy a las 19:30"
                     }
+                ]
+            },
+
+            {
+                nombre: 'Brenda',
+                id: 3,
+                ultima_conexion: 'Hoy 22:30',
+                estado: 'de vacaciones.',
+                mensajes: [
+                    {
+                        autor: 'YO',
+                        contenido: "che sacaste el pasaje?",
+                        estado: "VISTO",
+                        fecha: "Hoy a las 22:01"
+                    },
+                    {
+                        autor: 'Brenda',
+                        contenido: "Hola, se me vencio la TC!",
+                        estado: "VISTO",
+                        fecha: "Hoy a las 22:09"
+                    },
+                ]
+            },
+              {
+                nombre: 'Fabian',
+                id: 4,
+                ultima_conexion: 'Hoy 23:00',
+                estado: 'la pelota no se mancha.',
+                mensajes: [
+                    {
+                        autor: 'YO',
+                        contenido: "como salio el partido?",
+                        estado: "VISTO",
+                        fecha: "Hoy a las 22:50"
+                    },
+                    {
+                        autor: 'Fabian',
+                        contenido: "No fui amigo, fui a visitar a mi Mamá",
+                        estado: "VISTO",
+                        fecha: "Hoy a las 22:55"
+                    },
                 ]
             }
         ]

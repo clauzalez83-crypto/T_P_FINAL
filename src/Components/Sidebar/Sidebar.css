@@ -24,6 +24,7 @@
 .sidebar > h1 {
   display: flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
   height: 60px;
   margin: 0;
@@ -35,6 +36,22 @@
   color: var(--wa-text);
   background-color: var(--wa-header);
   border-bottom: 1px solid var(--wa-border);
+}
+
+/* Logo de WhatsApp dentro del título */
+.sidebar > h1 .sidebar__logo {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  color: var(--wa-accent-strong);
+}
+
+/* El texto se trunca si el sidebar queda angosto */
+.sidebar > h1 > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* --------------------------------------------------------------------------
