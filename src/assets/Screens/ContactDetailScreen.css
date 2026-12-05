@@ -1,0 +1,165 @@
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--wa-bg);
+}
+
+.contact-detail--vacio {
+  align-items: center;
+  justify-content: center;
+  color: var(--wa-text-muted);
+}
+
+.contact-detail__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--wa-header);
+  border-bottom: 1px solid var(--wa-hover);
+}
+
+/* Botón para volver a la lista de contactos (solo mobile) */
+.contact-detail__volver {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background-color: transparent;
+  color: var(--wa-text);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.contact-detail__volver:hover {
+  color: var(--wa-accent-strong);
+}
+
+@media screen and (max-width: 768px) {
+  .contact-detail__volver {
+    display: inline-flex;
+  }
+}
+
+.contact-detail__nombre {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.contact-detail__avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contact-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-detail__conexion {
+  font-size: 0.8rem;
+  color: var(--wa-text-muted);
+  opacity: 0.8;
+}
+
+.contact-detail__mensajes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.mensaje {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.mensaje--propio {
+  align-self: flex-end;
+  background-color: var(--wa-accent);
+  border-bottom-right-radius: 2px;
+}
+
+.mensaje--ajeno {
+  align-self: flex-start;
+  background-color: var(--wa-surface);
+  border-bottom-left-radius: 2px;
+}
+
+.mensaje__contenido {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mensaje__meta {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--wa-text-muted);
+  opacity: 0.8;
+}
+
+.mensaje__estado {
+  font-weight: 600;
+}
+
+.contact-detail__form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: var(--wa-header);
+  border-top: 1px solid var(--wa-hover);
+}
+
+.contact-detail__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--wa-hover);
+  border-radius: var(--radius-pill);
+  background-color: var(--wa-surface);
+  color: var(--wa-text);
+  font: inherit;
+  outline: none;
+}
+
+.contact-detail__form input:focus {
+  border-color: var(--wa-accent);
+}
+
+.contact-detail__form input::placeholder {
+  color: var(--wa-text-muted);
+  opacity: 0.6;
+}
+
+.contact-detail__form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--wa-accent);
+  color: var(--wa-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-detail__form button:hover {
+  background-color: var(--wa-accent-strong);
+}

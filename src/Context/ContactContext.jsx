@@ -6,7 +6,7 @@ export const ContactContext = createContext()
 //creamos el componente proveedor de contexto
 export function ContactContextProvider (props){
   console.log("contexto de contactos general activado") 
-const [contacts]= useState(initialContactState)
+const [contacts, setContacts]= useState(initialContactState)
 
 function getContactById(contact_id){
     for(const contact of contacts){
@@ -17,10 +17,42 @@ function getContactById(contact_id){
     return null
 }
 
+// crea un mensaje y lo agrega al contacto con ese id (si existe)
+function crearMensaje(user_id, content){
+    const contactoExiste = contacts.some(
+        (contact) => Number(contact.id) === Number(user_id)
+    )
+
+    if (!contactoExiste){
+        return null
+    }
+
+    const ahora = new Date()
+    const hora = `${ahora.getHours()}:${String(ahora.getMinutes()).padStart(2, '0')}`
+
+    const nuevoMensaje = {
+        autor: 'YO',
+        contenido: content,
+        estado: 'RECIBIDO',
+        fecha: `Hoy a las ${hora}`
+    }
+
+    setContacts((contactosActuales) =>
+        contactosActuales.map((contact) =>
+            Number(contact.id) === Number(user_id)
+                ? { ...contact, mensajes: [...contact.mensajes, nuevoMensaje] }
+                : contact
+        )
+    )
+
+    return nuevoMensaje
+}
+
 // este providervalues es el objeto que retorn(a mi objeto cuando se lo quiere consumir
 const providerValues ={
     contacts: contacts,
-    getContactById: getContactById
+    getContactById: getContactById,
+    crearMensaje: crearMensaje
  }
     return (
         <ContactContext.Provider

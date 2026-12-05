@@ -6,6 +6,7 @@ import RegisterScreen from './assets/Screens/RegisterScreen'
 import NotFoundScreen from './assets/Screens/NotFoundScreen'
 import ContactDetailScreen from './assets/Screens/ContactDetailScreen'
 import { ContactDetailContextProvider } from './Context/ContactDetailContext'
+import ChatLayout from './Components/ChatLayout/ChatLayout'
   
 
 
@@ -31,16 +32,20 @@ export default function App (){
         element={<RegisterScreen/>}
       />
 
-       <Route element={<ContactDetailContextProvider/>}>
-
-       <Route
-      path='/contact/:contact_id'
-      element={<ContactDetailScreen/>}
-      />  
       <Route
-      path='/contact/:contact_id/profile'
-      element={<ContactDetailScreen/>}
-      />
+      path='/contact/:contact_id'
+      element={<ContactDetailContextProvider/>}
+      >
+        <Route element={<ChatLayout/>}>
+          <Route
+          index
+          element={<ContactDetailScreen/>}
+          />
+          <Route
+          path='profile'
+          element={<ContactDetailScreen/>}
+          />
+        </Route>
       </Route>
 
       <Route

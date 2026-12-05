@@ -18,7 +18,7 @@
   --wa-hover: #2d3434;
   --wa-active: #4c4e51;
   --wa-accent: hwb(126 13% 25%);
-  --wa-accent-strong: #008069;
+  --wa-accent-strong: hwb(126 13% 25%);
 
   /* Medidas */
   --radius-sm: 8px;

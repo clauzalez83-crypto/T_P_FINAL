@@ -1,11 +1,14 @@
 import React from 'react'
-import Navbar from '../../Components/Navbar/Navbar'
-import Sidebar from '../../Components/Sidebar/Sidebar'
+import ChatLayout from '../../Components/ChatLayout/ChatLayout'
+import ContactDetailScreen from './ContactDetailScreen'
+import { ContactDetailContextProvider } from '../../Context/ContactDetailContext'
 
 export default function HomeScreen() {
   return (
-    <div>
-              <Sidebar/>
-        </div>
+    <ContactDetailContextProvider>
+      <ChatLayout>
+        <ContactDetailScreen />
+      </ChatLayout>
+    </ContactDetailContextProvider>
   )
 }

@@ -7,7 +7,7 @@ import { ContactContext } from "./ContactContext";
 
 export const ContactDetailContext = createContext()
 
-export function ContactDetailContextProvider (){
+export function ContactDetailContextProvider ({ children }){
 console.log ("contexto de detalle de contacto ACTIVADO")
 
 //sirve para capturar los parametros de busquedas en la url 
@@ -17,10 +17,13 @@ console.log ("contexto de detalle de contacto ACTIVADO")
 // /1/product/pepe => useParams = {lang:'1', product_id:'pepe'}
 
 const parametros_url =useParams()
-console.log ("los parametros de esta URL son, parametros_url")
+console.log ("los parametros de esta URL son", parametros_url)
 
 const contactContextValues= useContext(ContactContext)
-const contact_selected = contactContextValues.getContactById(parametros_url.contact_id)
+
+// si no hay contact_id en la URL (por ejemplo en /home), mostramos el primer contacto
+const contact_id = parametros_url.contact_id ?? contactContextValues.contacts[0]?.id
+const contact_selected = contactContextValues.getContactById(contact_id)
 
 console.log(contact_selected)
 
@@ -31,7 +34,7 @@ console.log(contact_selected)
     return (
         <ContactDetailContext.Provider
         value={providerValues}>
-            <Outlet/>
+            {children ?? <Outlet/>}
         </ContactDetailContext.Provider>       
     )
 }
