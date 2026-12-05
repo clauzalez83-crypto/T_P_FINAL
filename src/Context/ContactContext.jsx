@@ -1,5 +1,4 @@
 import { createContext, useState } from "react"
-import { useParams } from "react-router"
 
 //creamos el contexto
 export const ContactContext = createContext()
@@ -7,7 +6,7 @@ export const ContactContext = createContext()
 //creamos el componente proveedor de contexto
 export function ContactContextProvider (props){
   console.log("contexto de contactos general activado") 
-const [contacts,setContacts]= useState(initialContactState)
+const [contacts]= useState(initialContactState)
 
 function getContactById(contact_id){
     for(const contact of contacts){
@@ -15,7 +14,7 @@ function getContactById(contact_id){
             return contact
         }
     }
-    return nul
+    return null
 }
 
 // este providervalues es el objeto que retorn(a mi objeto cuando se lo quiere consumir

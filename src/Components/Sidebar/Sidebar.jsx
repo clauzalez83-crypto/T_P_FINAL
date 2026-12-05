@@ -1,8 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import ContactList from '../ContactList/ContactList'
 import './Sidebar.css'
 
 export default function Sidebar() {
+  // Texto que escribe el usuario en el buscador
+  const [searchTerm, setSearchTerm] = useState('')
+
   return (
     <aside className="sidebar">
       <h1 className="sidebar__title">
@@ -20,7 +23,31 @@ export default function Sidebar() {
         </svg>
         <span>WhatsApp Web</span>
       </h1>
-      <ContactList />
+      <div className="sidebar__search">
+        <svg
+          className="sidebar__search-icon"
+          viewBox="0 0 24 24"
+          role="img"
+          aria-label="Buscar"
+          focusable="false"
+        >
+          <path
+            fill="currentColor"
+            d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"
+          />
+        </svg>
+        <input
+          type="search"
+          className="sidebar__search-input"
+          placeholder="Buscar contacto por nombre"
+          aria-label="Buscar contacto por nombre"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+      <div className="sidebar__contacts">
+        <ContactList searchTerm={searchTerm} />
+      </div>
     </aside>
   )
 }
