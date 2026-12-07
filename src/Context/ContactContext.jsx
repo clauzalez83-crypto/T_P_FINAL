@@ -169,7 +169,7 @@ const initialContactState=  [
                 mensajes: [
                     {
                         autor: 'YO',
-                        contenido: "que vas hacer mña, venis a la juntada?",
+                        contenido: "que vas hacer, venis a la juntada?",
                         estado: "VISTO",
                         fecha: "Hoy a las 23:50"
                     },
