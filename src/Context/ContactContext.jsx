@@ -164,7 +164,7 @@ const initialContactState=  [
             {
                 nombre: 'Lorena',
                 id: 5,
-                ultima_conexion: 'Hoy 02:40',
+                ultima_conexion: 'Hoy 02:00',
                 estado: 'extrañando ando....',
                 mensajes: [
                     {
