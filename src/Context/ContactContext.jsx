@@ -160,6 +160,26 @@ const initialContactState=  [
                         fecha: "Hoy a las 22:55"
                     },
                 ]
+            },
+            {
+                nombre: 'Lorena',
+                id: 5,
+                ultima_conexion: 'Hoy 02:40',
+                estado: 'extrañando ando....',
+                mensajes: [
+                    {
+                        autor: 'YO',
+                        contenido: "que vas hacer mña, venis a la juntada?",
+                        estado: "VISTO",
+                        fecha: "Hoy a las 23:50"
+                    },
+                    {
+                        autor: 'Lorena',
+                        contenido: "Si, pero voy a llegar tarde, dejenme empanadas!",
+                        estado: "VISTO",
+                        fecha: "Hoy a las 00:15"
+                    },
+                ]
             }
         ]
 
