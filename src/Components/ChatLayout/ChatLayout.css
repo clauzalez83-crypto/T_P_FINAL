@@ -13,7 +13,8 @@
   display: flex;
 }
 
-/* Responsive: en mobile se muestra la lista o el chat, nunca ambos */
+/* Responsive: en celu se muestra la lista o el chat, nunca ambos */
+
 @media screen and (max-width: 768px) {
   .chat-layout--chat > .sidebar {
     display: none;

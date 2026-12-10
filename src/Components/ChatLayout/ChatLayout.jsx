@@ -13,7 +13,7 @@ export default function ChatLayout({ children }) {
     <div className={`chat-layout chat-layout--${modo}`}>
       <Sidebar />
       <main className="chat-layout__main">
-        {children ?? <Outlet />}
+        {children??<Outlet />}
       </main>
     </div>
   )
