@@ -125,7 +125,7 @@ const initialContactState=  [
                 nombre: 'Brenda',
                 id: 3,
                 ultima_conexion: 'Hoy 22:30',
-                estado: 'de vacaciones.',
+                estado: "De vacaciones.",
                 mensajes: [
                     {
                         autor: 'YO',
@@ -145,7 +145,7 @@ const initialContactState=  [
                 nombre: 'Fabian',
                 id: 4,
                 ultima_conexion: 'Hoy 23:00',
-                estado: 'la pelota no se mancha.',
+                estado: "la pelota no se mancha.",
                 mensajes: [
                     {
                         autor: 'YO',
@@ -165,7 +165,7 @@ const initialContactState=  [
                 nombre: 'Lorena',
                 id: 5,
                 ultima_conexion: 'Hoy 02:00',
-                estado: 'extrañando ando....',
+                estado: "extrañando ando....",
                 mensajes: [
                     {
                         autor: 'YO',
